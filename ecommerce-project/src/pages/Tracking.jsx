@@ -1,5 +1,5 @@
-import "./Tracking.css";
 import { Header } from "../components/Header";
+import "./Tracking.css";
 
 export function Tracking() {
   return (

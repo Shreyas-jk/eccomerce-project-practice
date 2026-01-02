@@ -1,5 +1,5 @@
-import "./header.css";
 import { Link } from "react-router";
+import "./header.css";
 
 export function Header({ cart }) {
   let totalQuantity = 0;

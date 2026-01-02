@@ -7,13 +7,16 @@ import dayjs from "dayjs";
 
 export function CheckoutPage({ cart }) {
   const [deliveryOp, setDeliveryOp] = useState([]);
+  const [paymentSummary, setPaymentSummary] = useState([]);
   useEffect(() => {
     axios
       .get("/api/delivery-options?expand=estimatedDeliveryTime")
       .then((response) => {
         setDeliveryOp(response.data);
       });
-    console.log(deliveryOp);
+    axios.get("/api/payment-summary").then((response) => {
+      setPaymentSummary(response.data);
+    });
   }, []);
 
   return (
@@ -31,7 +34,7 @@ export function CheckoutPage({ cart }) {
           <div className="checkout-header-middle-section">
             Checkout (
             <a className="return-to-home-link" href="/">
-              3 items
+              {paymentSummary.totalItems} items
             </a>
             )
           </div>
@@ -53,7 +56,7 @@ export function CheckoutPage({ cart }) {
                   return deliveryOp.id === cartItem.deliveryOptionId;
                 });
                 return (
-                  <div key={cartItem.productID} className="cart-item-container">
+                  <div key={cartItem.productId} className="cart-item-container">
                     <div className="delivery-date">
                       Delivery date:{" "}
                       {dayjs(
@@ -96,9 +99,8 @@ export function CheckoutPage({ cart }) {
                         </div>
                         {deliveryOp.map((deliveryOp) => {
                           let priceString = "FREE Shipping";
-                          console.log(deliveryOp.priceCents);
                           if (deliveryOp.priceCents > 0) {
-                            priceString = `$${formatMoney(
+                            priceString = `${formatMoney(
                               deliveryOp.priceCents
                             )} - Shipping`;
                           }
@@ -109,7 +111,7 @@ export function CheckoutPage({ cart }) {
                             >
                               <input
                                 type="radio"
-                                checked={
+                                readOnly={
                                   deliveryOp.id === cartItem.deliveryOptionId
                                 }
                                 className="delivery-option-input"
@@ -134,38 +136,51 @@ export function CheckoutPage({ cart }) {
                 );
               })}
           </div>
-
           <div className="payment-summary">
-            <div className="payment-summary-title">Payment Summary</div>
+            {paymentSummary && (
+              <>
+                <div className="payment-summary-title">Payment Summary</div>
 
-            <div className="payment-summary-row">
-              <div>Items (3):</div>
-              <div className="payment-summary-money">$42.75</div>
-            </div>
+                <div className="payment-summary-row">
+                  <div>Items ({paymentSummary.totalItems}):</div>
+                  <div className="payment-summary-money">
+                    {formatMoney(paymentSummary.productCostCents)}
+                  </div>
+                </div>
 
-            <div className="payment-summary-row">
-              <div>Shipping &amp; handling:</div>
-              <div className="payment-summary-money">$4.99</div>
-            </div>
+                <div className="payment-summary-row">
+                  <div>Shipping &amp; handling:</div>
+                  <div className="payment-summary-money">
+                    {formatMoney(paymentSummary.shippingCostCents)}
+                  </div>
+                </div>
 
-            <div className="payment-summary-row subtotal-row">
-              <div>Total before tax:</div>
-              <div className="payment-summary-money">$47.74</div>
-            </div>
+                <div className="payment-summary-row subtotal-row">
+                  <div>Total before tax:</div>
+                  <div className="payment-summary-money">
+                    {formatMoney(paymentSummary.totalCostBeforeTaxCents)}
+                  </div>
+                </div>
 
-            <div className="payment-summary-row">
-              <div>Estimated tax (10%):</div>
-              <div className="payment-summary-money">$4.77</div>
-            </div>
+                <div className="payment-summary-row">
+                  <div>Estimated tax (10%):</div>
+                  <div className="payment-summary-money">
+                    {formatMoney(paymentSummary.taxCents)}
+                  </div>
+                </div>
 
-            <div className="payment-summary-row total-row">
-              <div>Order total:</div>
-              <div className="payment-summary-money">$52.51</div>
-            </div>
+                <div className="payment-summary-row total-row">
+                  <div>Order total:</div>
+                  <div className="payment-summary-money">
+                    {formatMoney(paymentSummary.totalCostCents)}
+                  </div>
+                </div>
 
-            <button className="place-order-button button-primary">
-              Place your order
-            </button>
+                <button className="place-order-button button-primary">
+                  Place your order
+                </button>
+              </>
+            )}
           </div>
         </div>
       </div>

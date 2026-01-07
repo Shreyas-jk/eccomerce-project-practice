@@ -1,12 +1,26 @@
-# React + Vite
+# React ecommerce project
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This project is a simple frontend for a simple ecommerce website with the basic
+functions of adding to cart and changing shipping dates.
 
-Currently, two official plugins are available:
+There is a backend to this project that I didn't work on, The sole purpose of this project is to understand react and Vite. Some other technnologies I used were Node.js, Axios for requesting to a backend, and router for the website.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+If you want to see the actual project, I have used AWS to host it and you can access it with the link:
+http://eccomerce-project-react-learning-env.eba-uhkaawnz.us-east-2.elasticbeanstalk.com/
 
-## Expanding the ESLint configuration
+Features I need to build and impliment:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- Tracking Packages
+- Changing the amount ordering
+- Make a div for adding credit card details -> should be used with 3rd party service but need a space to call api
+
+Things I learned:
+
+- React, JS, and HTML
+- How and why we use Vite -> I linked a project where I loaded react without Vite to understand how react itself works
+- A couple of useful libraries such as Axios and Router that help with devolpment
+- How to make changes and pull from the backend
+- How to host on AWS
+- how to use npm for packeages, running and building for final shipment to AWS
+- Vitest to test certain functions and components
+- Tentativly learning Computer Networking (bought tComputer Neetworking book by Tenenbaum)
